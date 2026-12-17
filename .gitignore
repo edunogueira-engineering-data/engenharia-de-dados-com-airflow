@@ -1,0 +1,28 @@
+# Ambiente virtual
+.venv/
+venv/
+
+# Apache Airflow
+logs/
+airflow.db
+airflow.cfg
+simple_auth_manager_passwords.json.generated
+
+# Python
+_pycache_/
+*.py[cod]
+*.pyo
+
+# Variáveis e credenciais
+.env
+.env.*
+!.env.example
+
+# Testes e cache
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db

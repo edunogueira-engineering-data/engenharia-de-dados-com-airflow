@@ -20,3 +20,7 @@ with DAG(
     task2 = PythonOperator(task_id="task2", python_callable=task2)
 
     task1 >> task2
+
+
+
+

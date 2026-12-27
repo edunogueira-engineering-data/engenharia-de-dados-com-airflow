@@ -13,16 +13,16 @@ AIRFLOW_HOME = "/mnt/c/Users/Eduardo/DataEngineer/apache-airflow-faculdade/"
 
 def read_data():
     pghook = PostgresHook(postgres_conn_id="postgres-local")
-    pghook.copy_expert("COPY (SELECT * FROM characters) TO STDOUT WITH CSV HEADER",
+    pghook.copy_expert("COPY (SELECT * FROM public.characters) TO STDOUT WITH CSV HEADER",
                        AIRFLOW_HOME + 'dags/data/characters.csv')
 
 
 def copy_data():
         lines=""
-        with open(AIRFLOW_HOME + '/data/characters.csv', 'r') as f:
+        with open(AIRFLOW_HOME + '/dags/data/characters.csv', 'r') as f:
             for line in f:
                 lines += line.replace(',', '-')
-        with open(AIRFLOW_HOME + '/data/characters_copy.csv', 'w',) as f:
+        with open(AIRFLOW_HOME + '/dags/data/characters_copy.csv', 'w',) as f:
             f.write(lines)
 
     

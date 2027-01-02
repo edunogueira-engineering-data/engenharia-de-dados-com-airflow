@@ -59,7 +59,8 @@ with DAG(
         task_id="task5",
         python_callable=task5
     )
-
-    t1 >> [t2, t3] >> t4 >> t5
+    
+    t1 >> [t2,t3,t4] >> t5
+    #t1 >> [t2, t3] >> t4 >> t5
 
 

@@ -4,7 +4,7 @@ from datetime import datetime
 from airflow.providers.postgres.hooks.postgres import PostgresHook
 from airflow.providers.common.sql.operators.sql import SQLExecuteQueryOperator
 from airflow.operators.python import PythonOperator
-import pandas as pd
+
 
 
 
@@ -34,6 +34,7 @@ def read_players_ids(ti):
     ti.xcom_push(key='players_ids', value=ids)       
 
 with DAG(
+    
     dag_id="xcom_dag", 
     schedule=None, 
     start_date=datetime(2020, 1, 1), 
